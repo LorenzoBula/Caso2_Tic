@@ -21,6 +21,13 @@ public class Main{
         }
         System.out.println("Configuracion guardada, generando archivo..." + nombreArchivo);
 
+        EscritorArchivo pw = new EscritorArchivo(nombreArchivo);
+        pw.escribirEncabezado(tp, nf1, nc1, nf2, nc2);
+
+        SimuladorMemoria simulador =  new SimuladorMemoria(tp, nf1, nc1, nf2, nc2);
+        simulador.calcularMultiplicacion(pw);
+        pw.cerrarArchivo();
+        
         System.out.println("Archivo generado de forma exitosa");
 
 
